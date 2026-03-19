@@ -1,0 +1,11 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/kc_house_data.csv
+    params:
+      - prepare.random_state
+    outs:
+      - data/prepared/train_val.csv
+      - data/prepared/test.csv

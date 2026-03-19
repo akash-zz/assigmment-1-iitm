@@ -1,0 +1,25 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/kc_house_data.csv
+      hash: md5
+      md5: b1e7bdf4f3e61792c0979a5697dc7145
+      size: 2515206
+    - path: src/prepare.py
+      hash: md5
+      md5: 54caace5eae57fa7bd164c12048b37d6
+      size: 759
+    params:
+      params.yaml:
+        prepare.random_state: 42
+    outs:
+    - path: data/prepared/test.csv
+      hash: md5
+      md5: 45acba93b7b2d20286eaf0a134f75561
+      size: 245788
+    - path: data/prepared/train_val.csv
+      hash: md5
+      md5: 88e14ae17122193b2e9b2eae9ed17d03
+      size: 2208228
